@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% if pet.image %}
+<img src="{{ pet.image.url }}" width="300">
+{% endif %}
+<h2>{{ pet.name }}</h2>
+
+<p><strong>Type:</strong> {{ pet.pet_type }}</p>
+<p><strong>Color:</strong> {{ pet.color }}</p>
+<p><strong>Location:</strong> {{ pet.location }}</p>
+<p><strong>Status:</strong> {{ pet.status }}</p>
+<p><strong>Contact:</strong> {{ pet.contact_info }}</p>
+
+<a href="{% url 'pet_list' %}">Back to list</a>
+{% endblock %}

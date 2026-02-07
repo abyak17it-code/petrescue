@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Pet Listings</h2>
+
+<ul>
+    {% for pet in pets %}
+    <li>
+        <a href="{% url 'pet_detail' pet.id %}">
+            {{ pet.name }} - {{ pet.pet_type }} ({{ pet.status }})
+        </a>
+    </li>
+    {% empty %}
+    <li>No pets found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

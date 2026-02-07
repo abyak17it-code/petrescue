@@ -30,3 +30,24 @@ def pet_list(request):
 def pet_detail(request, pet_id):
     pet = get_object_or_404(Pet, id=pet_id)
     return render(request, 'pets/pet_detail.html', {'pet': pet})
+
+# EDIT PET
+def edit_pet(request, id):
+    pet = get_object_or_404(Pet, id=id)
+
+    if request.method == 'POST':
+        form = PetForm(request.POST, instance=pet)
+        if form.is_valid():
+            form.save()
+            return redirect('pet_list')
+    else:
+        form = PetForm(instance=pet)
+
+    return render(request, 'pets/edit_pet.html', {'form': form})
+
+
+# DELETE PET
+def delete_pet(request, id):
+    pet = get_object_or_404(Pet, id=id)
+    pet.delete()
+    return redirect('pet_list')
